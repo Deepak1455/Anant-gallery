@@ -2,7 +2,7 @@
 // ANANT GALLERY SERVICE WORKER - SMART AUTO-SHARE & INSTANT SYNC ENGINE v26
 // ==========================================================================
 
-const CACHE_VERSION = 'anant-shell-v26';
+const CACHE_VERSION = 'anant-shell-v27';
 const IMAGE_CACHE_NAME = 'anant-photos-cache-v26';
 const DB_NAME = "GalleryOfflineDB";
 const STORE_NAME = "offline_uploads";
@@ -17,7 +17,11 @@ const PRECACHE_ASSETS = [
     '/loadingphoto.png',
     '/icon-192.png',
     '/icon-512.png',
-    '/privacy.html'
+    '/privacy.html',
+    '/official-site.css',
+    '/official-site.js',
+    '/robots.txt',
+    '/sitemap.xml'
 ];
 
 function openDB() {

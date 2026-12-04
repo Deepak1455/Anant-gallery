@@ -1,135 +1,343 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="public-site">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Anant Gallery - Infinite Cloud Storage</title>
-    
-    <!-- Capture beforeinstallprompt IMMEDIATELY before modules load -->
-    <script>
-        window.deferredInstallPrompt = null;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            window.deferredInstallPrompt = e;
-            window.dispatchEvent(new CustomEvent('anant_pwa_ready'));
-        });
-    </script>
-
-    <!-- 🌟 High-Res App Favicon & Apple Touch Icons (PWABuilder Compliant) -->
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-    <link rel="shortcut icon" href="/icon-192.png">
-    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
-    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
-
-    <!-- 🌟 PERMANENT DARK STATUS BAR (Ensures Phone Time, SIM & Battery are ALWAYS CRISP WHITE) -->
-    <meta name="theme-color" content="#000000">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b071a">
+    <meta name="description" content="Discover Anant Gallery, the official Android app for unlimited cloud photo backup, a biometric private vault, secure chat, and crisp 4K memories.">
+    <meta name="keywords" content="Anant Gallery, Anant Gallery App, Anant Gallery Official Website, Anant Gallery Download, DK indus Studio">
+    <link rel="canonical" href="https://anant-gallery.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Anant Gallery - Official Website | Download Cloud Photos &amp; Private Vault App">
+    <meta property="og:description" content="Keep every memory close with unlimited cloud photos, a biometric private vault, and secure chat. Download Anant Gallery free on Google Play.">
+    <meta property="og:image" content="https://anant-gallery.vercel.app/icon-512.png.png">
+    <meta property="og:url" content="https://anant-gallery.vercel.app/">
+    <meta property="og:site_name" content="Anant Gallery">
+    <title>Anant Gallery - Official Website | Download Cloud Photos &amp; Private Vault App</title>
+    <link rel="icon" type="image/png" href="/icon-192.png.png">
+    <link rel="apple-touch-icon" href="/icon-192.png.png">
+    <noscript><link rel="stylesheet" href="/official-site.css"></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Anant Gallery">
     <meta name="application-name" content="Anant Gallery">
     <meta name="mobile-web-app-capable" content="yes">
+    <script>
+        window.deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            window.deferredInstallPrompt = event;
+            window.dispatchEvent(new CustomEvent('anant_pwa_ready'));
+        });
+    </script>
+    <script>
+        (() => {
+            const isInstalledApp =
+                Boolean(window.Capacitor?.isNativePlatform?.()) ||
+                window.matchMedia('(display-mode: standalone)').matches ||
+                document.referrer.includes('android-app://');
+            const mode = isInstalledApp ? 'app-mode' : 'public-site';
+            document.documentElement.classList.remove('public-site', 'app-mode');
+            document.documentElement.classList.add(mode);
+            window.anantPublicWebsite = !isInstalledApp;
 
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json">
+            const stylesheet = document.createElement('link');
+            stylesheet.rel = 'stylesheet';
+            stylesheet.href = isInstalledApp ? '/style.css' : '/official-site.css';
+            document.head.appendChild(stylesheet);
 
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- 🌟 RAZORPAY 1-TAP SECURE PAYMENT CHECKOUT SDK -->
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+            if (isInstalledApp) {
+                [
+                    { rel: 'manifest', href: '/manifest.json' },
+                    { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' },
+                    { rel: 'icon', href: '/icon-192.png' }
+                ].forEach((attributes) => {
+                    const link = document.createElement('link');
+                    Object.assign(link, attributes);
+                    document.head.appendChild(link);
+                });
+                const paymentScript = document.createElement('script');
+                paymentScript.src = 'https://checkout.razorpay.com/v1/checkout.js';
+                document.head.appendChild(paymentScript);
+                document.querySelector('meta[name="theme-color"]').content = '#000000';
+            }
+        })();
+    </script>
+    <style>
+        html.public-site #native-app { display: none !important; }
+        html.app-mode #official-site { display: none !important; }
+        html.app-mode #native-app { display: contents; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Anant Gallery - Cloud Photos",
+      "operatingSystem": "Android",
+      "applicationCategory": "PhotographyApplication",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=app.vercel.anant_gallery.twa",
+      "fileSize": "16MB",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+    </script>
 </head>
 <body>
-
-    <!-- SIDEBAR & OVERLAY -->
-    <div id="sidebarOverlay"></div>
-    <nav id="sidebar">
-        <div class="sb-header">Anant Gallery</div>
-        <div class="sb-item active" id="navPhotos">
-            <i class="fa-regular fa-images"></i> Photos
-        </div>
-        <div class="sb-item" id="navAlbums">
-            <i class="fa-solid fa-folder-open" style="color: #0ea5e9;"></i> Albums
-        </div>
-        <div class="sb-item" id="navFavorites">
-            <i class="fa-solid fa-heart" style="color: #ec4899;"></i> Favorites
-        </div>
-        <div class="sb-item" id="navHidden">
-            <i class="fa-solid fa-user-shield" style="color: #6366f1;"></i> Private Photos
-        </div>
-        <div class="sb-item" id="navTrash">
-            <i class="fa-solid fa-trash"></i> Trash Bin
-        </div>
-        <div class="sb-item" id="navProfile">
-            <i class="fa-solid fa-user"></i> My Profile
-        </div>
-        <div class="sb-item" onclick="window.open('/privacy.html', '_blank')">
-            <i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> Privacy Policy
-        </div>
-        <div style="flex:1"></div>
-        <div class="sb-item" id="logoutBtn" style="color: var(--danger)">
-            <i class="fa-solid fa-right-from-bracket"></i> Log Out
-        </div>
-    </nav>
-
-    <!-- AUTHENTICATION SCREEN WITH GOOGLE SIGN-IN & FORGOT PASSWORD -->
-    <div id="authScreen">
-        <div class="auth-box">
-            <div class="auth-logo-box">
-                <img src="/icon-192.png" class="auth-logo-img" alt="Anant Gallery" onerror="this.src='/loadingphoto.png'; this.onerror=null;">
-                <i class="fa-solid fa-infinity" style="display:none;"></i>
-            </div>
-            <div class="app-title">Anant Gallery</div>
-            <p class="auth-subtitle">Secure Infinite Photo Cloud</p>
-
-            <!-- 1-TAP GOOGLE SIGN-IN BUTTON -->
-            <button type="button" class="btn-google" id="googleAuthBtn">
-                <svg class="google-icon" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+    <div id="official-site">
+    <header class="site-header">
+        <nav class="nav-wrap" aria-label="Main navigation">
+            <a class="brand" href="/" aria-label="Anant Gallery official website home">
+                <img src="/icon-192.png.png" alt="" width="44" height="44">
+                <span class="brand-name">Anant Gallery</span>
+                <span class="official-badge">Official Website</span>
+            </a>
+            <a class="button button-nav" href="https://play.google.com/store/apps/details?id=app.vercel.anant_gallery.twa" target="_blank" rel="noopener noreferrer">
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#34A853" d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l8.8-9.2z"/>
+                    <path fill="#4285F4" d="m12.1 12 3.1-3.2L5.1 3.2z"/>
+                    <path fill="#FBBC04" d="m15.2 15.2-3.1-3.2-7 8.8z"/>
+                    <path fill="#EA4335" d="m20.1 10.1-4.9-2.8-3.1 4.7 3.1 4.7 4.9-2.8c1.3-.8 1.3-3 0-3.8"/>
                 </svg>
-                <span>Continue with Google</span>
-            </button>
+                <span>Download on Google Play</span>
+            </a>
+        </nav>
+    </header>
 
-            <div class="auth-divider">
-                <span>OR WITH EMAIL</span>
+    <main>
+        <section class="hero section-wrap">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="live-dot"></span> Official Android App <span class="eyebrow-separator">•</span> Version 2.2.2 <span class="eyebrow-separator">•</span> Only 16 MB</div>
+                <h1>Anant Gallery — <span>Infinite Cloud Photos</span> &amp; Biometric Private Vault</h1>
+                <p class="hero-description">Store unlimited memories in crisp 4K quality, lock private photos with Fingerprint &amp; Intruder Selfie Alerts, and chat securely with screenshot protection.</p>
+                <a class="button button-primary" href="https://play.google.com/store/apps/details?id=app.vercel.anant_gallery.twa" target="_blank" rel="noopener noreferrer">
+                    <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#34A853" d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l8.8-9.2z"/>
+                        <path fill="#4285F4" d="m12.1 12 3.1-3.2L5.1 3.2z"/>
+                        <path fill="#FBBC04" d="m15.2 15.2-3.1-3.2-7 8.8z"/>
+                        <path fill="#EA4335" d="m20.1 10.1-4.9-2.8-3.1 4.7 3.1 4.7 4.9-2.8c1.3-.8 1.3-3 0-3.8"/>
+                    </svg>
+                    <span>Download Free on Google Play</span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                </a>
+                <div class="trust-pills" aria-label="App highlights">
+                    <span>☁️ Unlimited Cloud Backup</span>
+                    <span>🔒 Biometric Private Vault</span>
+                    <span>🛡️ Screenshot-Blocked Chat</span>
+                    <span>⚡ 16 MB Ultra Fast</span>
+                </div>
+                <p class="hero-note">Your memories, beautifully kept.</p>
             </div>
 
-            <div class="input-group"><i class="fa-solid fa-envelope"></i><input type="email" id="email" placeholder="Email" autocomplete="email"></div>
-            <div class="input-group" id="passGroup"><i class="fa-solid fa-lock"></i><input type="password" id="pass" placeholder="Password" autocomplete="current-password"></div>
-            
-            <button class="btn" id="authBtn">Enter Gallery</button>
-            
-            <!-- 🌟 FORGOT PASSWORD LINK -->
-            <div class="link" id="forgotPassBtn" style="margin-top: 14px; font-size: 0.82rem; color: var(--accent);">Forgot Password?</div>
-            
-            <div class="link" id="toggleAuth" style="margin-top: 14px;">New here? <span>Create Account</span></div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-glow"></div>
+                <div class="float-card cloud-card"><span class="float-icon">☁</span><span><b>Memories in sync</b><small>Your gallery, everywhere</small></span><span class="sync-check">✓</span></div>
+                <div class="hero-phone">
+                    <div class="phone-screen">
+                        <div class="phone-status"><span>9:41</span><span>● ● ▰</span></div>
+                        <div class="mini-top"><span class="mini-mark">∞</span><span class="mini-avatar">A</span></div>
+                        <div class="mini-heading">Your memories</div>
+                        <div class="mini-subheading">All your moments, together</div>
+                        <div class="mini-photo-grid">
+                            <span class="mini-photo photo-sunrise"></span><span class="mini-photo photo-sea"></span>
+                            <span class="mini-photo photo-flower"></span><span class="mini-photo photo-mountain"></span>
+                            <span class="mini-photo photo-city"></span><span class="mini-photo photo-sky"></span>
+                        </div>
+                        <div class="mini-bottom"><span>⌂</span><span>▧</span><span class="mini-selected">◉</span><span>♡</span></div>
+                    </div>
+                </div>
+                <div class="float-card vault-card"><span class="vault-lock">⌑</span><span><b>Private vault</b><small>Protected by biometrics</small></span></div>
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+            </div>
+        </section>
+
+        <section class="showcase section-wrap" aria-labelledby="showcase-title">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">MADE FOR YOUR MOMENTS</span>
+                    <h2 id="showcase-title">A closer look at <span>Anant Gallery</span></h2>
+                    <p>Thoughtful tools for every photo, memory, and private moment.</p>
+                </div>
+                <div class="carousel-controls" aria-label="Screenshot carousel controls">
+                    <button class="carousel-button" type="button" data-direction="-1" aria-label="Previous screenshots">←</button>
+                    <button class="carousel-button" type="button" data-direction="1" aria-label="Next screenshots">→</button>
+                </div>
+            </div>
+            <div class="showcase-track" id="showcaseTrack" tabindex="0" aria-label="App screenshot highlights">
+                <article class="showcase-card">
+                    <div class="phone-frame">
+                        <div class="phone-screen mock-gallery">
+                            <div class="mock-status"><span>9:41</span><span>● ● ▰</span></div>
+                            <div class="mock-header"><span class="mock-logo">∞</span><span class="mock-avatar">A</span></div>
+                            <div class="mock-title">Your gallery</div><div class="mock-caption">Every moment, all in one place</div>
+                            <div class="gallery-tiles"><i class="tile-1"></i><i class="tile-2"></i><i class="tile-3"></i><i class="tile-4"></i><i class="tile-5"></i><i class="tile-6"></i></div>
+                            <div class="mock-nav"><span>⌂</span><span>▧</span><b>◉</b><span>♡</span></div>
+                        </div>
+                    </div>
+                    <div class="showcase-caption"><span class="screen-number">01 / CLOUD GALLERY</span><h3>Infinite Cloud Photo Gallery</h3><p>Unlimited cloud photo backup with zero phone lag</p></div>
+                </article>
+                <article class="showcase-card">
+                    <div class="phone-frame">
+                        <div class="phone-screen mock-viewer">
+                            <div class="mock-status"><span>9:41</span><span>● ● ▰</span></div>
+                            <div class="viewer-photo"><span class="sun-disc"></span><span class="viewer-hill hill-back"></span><span class="viewer-hill hill-front"></span><span class="viewer-person"></span></div>
+                            <div class="viewer-tools"><span>‹</span><span>♡</span><span>↗</span><span>⋯</span></div>
+                            <div class="viewer-info"><b>Golden hour</b><small>Today · 4K quality</small></div>
+                            <div class="zoom-hint">PINCH TO ZOOM <span>⊕</span></div>
+                        </div>
+                    </div>
+                    <div class="showcase-caption"><span class="screen-number">02 / PHOTO VIEWER</span><h3>Crystal-Clear 4K Viewer</h3><p>Instant zoom, smooth 120Hz swipe &amp; offline access</p></div>
+                </article>
+                <article class="showcase-card">
+                    <div class="phone-frame">
+                        <div class="phone-screen mock-vault">
+                            <div class="mock-status"><span>9:41</span><span>● ● ▰</span></div>
+                            <div class="vault-shield">⌑</div><div class="vault-title">Private vault</div><div class="vault-sub">Only you can unlock this space</div>
+                            <div class="vault-dots"><i></i><i></i><i></i><i></i></div>
+                            <div class="vault-fingerprint"><span>◎</span></div>
+                            <div class="vault-unlock">Touch sensor to unlock</div>
+                            <div class="vault-alert">♧ &nbsp; Intruder alerts enabled</div>
+                        </div>
+                    </div>
+                    <div class="showcase-caption"><span class="screen-number">03 / PRIVATE VAULT</span><h3>Biometric &amp; PIN Private Vault</h3><p>Instant fingerprint protection &amp; automatic Intruder Selfie alerts</p></div>
+                </article>
+                <article class="showcase-card">
+                    <div class="phone-frame">
+                        <div class="phone-screen mock-chat">
+                            <div class="mock-status"><span>9:41</span><span>● ● ▰</span></div>
+                            <div class="chat-top"><span>‹</span><i class="chat-avatar">M</i><span><b>Maya</b><small>Secure chat</small></span><span class="chat-more">⋯</span></div>
+                            <div class="chat-date">TODAY, 10:24 AM</div>
+                            <div class="chat-bubble received">Made it to the coast! 🌊</div>
+                            <div class="chat-photo"><span class="chat-landscape"></span><small>View once · Screenshot blocked</small></div>
+                            <div class="chat-bubble sent">This is beautiful ✨ <small>10:26 AM</small></div>
+                            <div class="chat-compose"><span>＋</span><span>Message securely</span><b>➤</b></div>
+                        </div>
+                    </div>
+                    <div class="showcase-caption"><span class="screen-number">04 / SECURE CHAT</span><h3>Anant Secure Chat</h3><p>Screenshot-blocked messaging &amp; 1/2/5 view-limit photo privacy</p></div>
+                </article>
+                <article class="showcase-card">
+                    <div class="phone-frame">
+                        <div class="phone-screen mock-disguise">
+                            <div class="mock-status"><span>9:41</span><span>● ● ▰</span></div>
+                            <div class="disguise-title">Make it yours</div><div class="disguise-sub">Choose your app disguise</div>
+                            <div class="disguise-grid"><span><i class="disguise-icon calculator">▦</i>Calculator</span><span><i class="disguise-icon weather">☼</i>Weather</span><span><i class="disguise-icon notes">▤</i>Notes</span></div>
+                            <div class="language-title">Your language</div>
+                            <div class="language-list"><span>🇮🇳 &nbsp; हिन्दी <b>✓</b></span><span>🇬🇧 &nbsp; English</span><span>🇮🇩 &nbsp; Bahasa Indonesia</span><span>🇪🇸 &nbsp; Español</span><span class="language-more">+ 11 more languages</span></div>
+                        </div>
+                    </div>
+                    <div class="showcase-caption"><span class="screen-number">05 / PERSONALIZATION</span><h3>Secret Disguise Icons &amp; 15+ Languages</h3><p>Disguise icon as Calculator/Weather/Notes &amp; use in Hindi, English, Indonesian, Spanish &amp; more</p></div>
+                </article>
+            </div>
+            <div class="carousel-dots" id="carouselDots" aria-label="Choose screenshot"></div>
+        </section>
+
+        <section class="security-section">
+            <div class="section-wrap security-inner">
+                <div class="security-heading">
+                    <span class="section-kicker">SECURITY GUARANTEE · CERTIFICATE OF TRUST</span>
+                    <h2>Your memories deserve <span>peace of mind.</span></h2>
+                    <p>Security and control are at the heart of your gallery experience.</p>
+                </div>
+                <div class="security-grid">
+                    <article class="security-card"><span class="security-icon">◈</span><h3>Zero-Knowledge Privacy</h3><p>Your private moments stay yours, with privacy at every step.</p></article>
+                    <article class="security-card"><span class="security-icon">⌘</span><h3>15-Node Cloud Redundancy</h3><p>Redundant cloud storage helps keep your memories available.</p></article>
+                    <article class="security-card"><span class="security-icon">⌑</span><h3>Local Biometric Security</h3><p>Protect your private vault with fingerprint access on your device.</p></article>
+                    <article class="security-card"><span class="security-icon">◉</span><h3>100% Data Ownership</h3><p>Your photos are personal. Keep control of your memories.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="download-banner section-wrap">
+            <div class="banner-orb"></div>
+            <div><span class="section-kicker">YOUR NEXT CHAPTER STARTS HERE</span><h2>Make room for <span>every memory.</span></h2><p>Get Anant Gallery free on Google Play. Just 16 MB to get started.</p></div>
+            <a class="button button-primary" href="https://play.google.com/store/apps/details?id=app.vercel.anant_gallery.twa" target="_blank" rel="noopener noreferrer">
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l8.8-9.2z"/><path fill="#4285F4" d="m12.1 12 3.1-3.2L5.1 3.2z"/><path fill="#FBBC04" d="m15.2 15.2-3.1-3.2-7 8.8z"/><path fill="#EA4335" d="m20.1 10.1-4.9-2.8-3.1 4.7 3.1 4.7 4.9-2.8c1.3-.8 1.3-3 0-3.8"/></svg>
+                <span>Download Free on Google Play</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main section-wrap">
+            <a class="brand footer-brand" href="/" aria-label="Anant Gallery official website home">
+                <img src="/icon-192.png.png" alt="" width="40" height="40">
+                <span class="brand-name">Anant Gallery</span>
+            </a>
+            <div class="footer-links">
+                <a href="https://play.google.com/store/apps/details?id=app.vercel.anant_gallery.twa" target="_blank" rel="noopener noreferrer">Download on Google Play</a>
+                <a href="/privacy.html">Privacy Policy</a>
+                <a href="mailto:anantgalleryogr@gmail.com">Official Support: anantgalleryogr@gmail.com</a>
+            </div>
         </div>
+        <div class="footer-bottom section-wrap"><span>© 2026 Anant Gallery • DK indus Studio</span><span>Made for your memories.</span></div>
+    </footer>
     </div>
 
-    <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
-    <div id="toast"></div>
+    <div id="native-app">
+        <div id="sidebarOverlay"></div>
+        <nav id="sidebar">
+            <div class="sb-header">Anant Gallery</div>
+            <div class="sb-item active" id="navPhotos"><i class="fa-regular fa-images"></i> Photos</div>
+            <div class="sb-item" id="navAlbums"><i class="fa-solid fa-folder-open" style="color: #0ea5e9;"></i> Albums</div>
+            <div class="sb-item" id="navFavorites"><i class="fa-solid fa-heart" style="color: #ec4899;"></i> Favorites</div>
+            <div class="sb-item" id="navHidden"><i class="fa-solid fa-user-shield" style="color: #6366f1;"></i> Private Photos</div>
+            <div class="sb-item" id="navTrash"><i class="fa-solid fa-trash"></i> Trash Bin</div>
+            <div class="sb-item" id="navProfile"><i class="fa-solid fa-user"></i> My Profile</div>
+            <div class="sb-item" onclick="window.open('/privacy.html', '_blank')"><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> Privacy Policy</div>
+            <div style="flex:1"></div>
+            <div class="sb-item" id="logoutBtn" style="color: var(--danger)"><i class="fa-solid fa-right-from-bracket"></i> Log Out</div>
+        </nav>
 
-    <!-- PWA Service Worker Registration -->
+        <div id="authScreen">
+            <div class="auth-box">
+                <div class="auth-logo-box">
+                    <img src="/icon-192.png" class="auth-logo-img" alt="Anant Gallery" onerror="this.src='/loadingphoto.png'; this.onerror=null;">
+                    <i class="fa-solid fa-infinity" style="display:none;"></i>
+                </div>
+                <div class="app-title">Anant Gallery</div>
+                <p class="auth-subtitle">Secure Infinite Photo Cloud</p>
+                <button type="button" class="btn-google" id="googleAuthBtn">
+                    <svg class="google-icon" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+                <div class="auth-divider"><span>OR WITH EMAIL</span></div>
+                <div class="input-group"><i class="fa-solid fa-envelope"></i><input type="email" id="email" placeholder="Email" autocomplete="email"></div>
+                <div class="input-group" id="passGroup"><i class="fa-solid fa-lock"></i><input type="password" id="pass" placeholder="Password" autocomplete="current-password"></div>
+                <button class="btn" id="authBtn">Enter Gallery</button>
+                <div class="link" id="forgotPassBtn" style="margin-top: 14px; font-size: 0.82rem; color: var(--accent);">Forgot Password?</div>
+                <div class="link" id="toggleAuth" style="margin-top: 14px;">New here? <span>Create Account</span></div>
+            </div>
+        </div>
+        <div id="toast"></div>
+    </div>
+
     <script>
-        if ('serviceWorker' in navigator) {
+        if (window.anantPublicWebsite) {
+            document.getElementById('native-app').remove();
+        }
+        if (!window.anantPublicWebsite && 'serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js')
-                    .then((reg) => console.log('SW Registered Successfully:', reg.scope))
-                    .catch((err) => console.error('SW Registration Failed:', err));
+                    .then((registration) => console.log('SW Registered Successfully:', registration.scope))
+                    .catch((error) => console.error('SW Registration Failed:', error));
             });
         }
     </script>
-
-    <!-- JavaScript Module -->
-    <script type="module" src="app.js"></script>
+    <script type="module">
+        if (!window.anantPublicWebsite) await import('/app.js');
+        else await import('/official-site.js');
+    </script>
 </body>
 </html>
